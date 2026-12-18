@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITORING SCHEDULE FORMING (V22) — FUMIRA</title>
+  <title>MONITORING SCHEDULE FORMING (V23) — FUMIRA</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js & DataLabels Plugin -->
@@ -1518,7 +1518,7 @@
       // Render 7 Kategori Keterangan (Jumlah SO Unik - Klik untuk Breakdown)
       const ketCategories = [
         { key: "BOOKING", label: "BOOKING" },
-        { key: "TUNGGU MATERIAL", label: "TUNGGU MAT." },
+        { key: "TUNGGU COLOR", label: "TUNGGU COLOR" },
         { key: "SAMPLE", label: "SAMPLE" },
         { key: "ROS", label: "ROS" },
         { key: "FULLWOOD", label: "FULLWOOD" },
@@ -1530,7 +1530,7 @@
         ketGridEl.innerHTML = ketCategories.map(cat => {
           const matched = filteredData.filter(r => String(r.ket || "").toUpperCase().includes(cat.key));
           const uniqueSO = new Set(matched.map(r => String(r.so || "").trim()).filter(s => s && s !== "-")).size;
-          return `<button type="button" onclick="window.filterByKetKeyword('${cat.key}')" title="Klik untuk breakdown ${cat.key} (${uniqueSO} SO)" class="bg-[#0a1910]/90 hover:bg-[#1f442d] border border-[#285438] hover:border-[#4ade80] rounded-xl px-2.5 py-2 transition cursor-pointer flex flex-col items-center justify-center"><p class="text-[10px] font-bold text-emerald-100 uppercase tracking-wide whitespace-nowrap">${cat.label === 'TUNGGU MAT.' ? 'TUNGGU MATERIAL' : cat.label}</p><p class="text-lg font-extrabold text-[#4ade80] leading-tight mt-1">${fmtNum(uniqueSO)} <span class="text-[10px] font-semibold text-emerald-200/70">SO</span></p></button>`;
+          return `<button type="button" onclick="window.filterByKetKeyword('${cat.key}')" title="Klik untuk breakdown ${cat.key} (${uniqueSO} SO)" class="bg-[#0a1910]/90 hover:bg-[#1f442d] border border-[#285438] hover:border-[#4ade80] rounded-xl px-2.5 py-2 transition cursor-pointer flex flex-col items-center justify-center"><p class="text-[10px] font-bold text-emerald-100 uppercase tracking-wide whitespace-nowrap">${cat.label}</p><p class="text-lg font-extrabold text-[#4ade80] leading-tight mt-1">${fmtNum(uniqueSO)} <span class="text-[10px] font-semibold text-emerald-200/70">SO</span></p></button>`;
         }).join("");
       }
 
