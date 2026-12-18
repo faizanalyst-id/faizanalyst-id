@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITORING SCHEDULE FORMING — FUMIRA</title>
+  <title>MONITORING SCHEDULE FORMING (V22) — FUMIRA</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js & DataLabels Plugin -->
@@ -52,17 +52,24 @@
       font-weight: 700;
     }
 
-    /* Sidebar Navigation Smooth Transitions */
+    /* Sidebar Navigation Ultra-Smooth (GPU-accelerated, zero layout reflow lag) */
     #sidebarNav {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.26s ease;
       will-change: transform;
+      backface-visibility: hidden;
+      contain: layout paint;
+    }
+    #sidebarNav:not(.-translate-x-full) {
+      transform: translate3d(0, 0, 0);
     }
     #appContentWrapper {
-      transition: padding-left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: padding-left;
+      transition: none !important;
+      will-change: auto;
     }
     #sidebarBackdrop {
-      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s ease;
+      will-change: opacity;
     }
     .sidebar-nav-item {
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -192,6 +199,11 @@
         <button id="exportFilteredBtn" class="inline-flex items-center gap-1.5 bg-[#163020] hover:bg-[#1f442d] border border-[#285438] text-emerald-50 text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
           <svg class="w-4 h-4 text-[#4ade80] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>Export Hasil Filter</span>
+        </button>
+
+        <button id="exportProcTimeRekapBtn" type="button" title="Export Rekap Proc Time (Per Minggu, Per Bulan & Detail per SO)" class="inline-flex items-center gap-1.5 bg-[#0e3a4c] hover:bg-[#15526b] border border-sky-400/40 text-sky-50 text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+          <svg class="w-4 h-4 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Export Rekap Proc Time</span>
         </button>
       </div>
     </div>
@@ -385,6 +397,16 @@
           <p id="kpiSoStatusSub" class="text-[11px] text-[#4ade80] font-medium">0% sudah Ready</p>
         </div>
 
+        <!-- 6b. Proc Time (Average per SO Unik - Opsi B) -->
+        <div id="cardProcTime" class="kpi-card-dark cursor-pointer bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between" title="Klik untuk melihat grafik Tren Proc Time">
+          <div>
+            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">PROC TIME (AVG / SO)</p>
+            <p id="kpiProcTimeAvg" class="text-2xl font-extrabold text-sky-300 mt-1.5">0,0 Hari</p>
+            <p id="kpiProcTimeMinMax" class="text-[10px] text-emerald-200/75 mt-1">Min: 0 hr • Max: 0 hr</p>
+          </div>
+          <p id="kpiProcTimeSub" class="text-[11px] text-[#4ade80] font-medium mt-2">0 SO unik terhitung</p>
+        </div>
+
         <!-- 7. Nama Sales -->
         <div class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
           <div>
@@ -398,23 +420,10 @@
           </button>
         </div>
 
-        <!-- 8. Keterangan -->
+        <!-- 9. Issue -->
         <div class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
           <div>
-            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">KETERANGAN</p>
-            <p id="kpiKetCount" class="text-2xl font-extrabold text-rose-400 mt-1.5">0</p>
-            <p id="kpiKetSub" class="text-[11px] text-emerald-200/75 mt-1">Kolom KET terisi (0 jenis)</p>
-          </div>
-          <button id="openKetModalBtn" type="button" class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-[#4ade80] hover:bg-[#22c55e] px-2.5 py-1.5 rounded-xl transition">
-            <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            <span>Rincian Keterangan</span>
-          </button>
-        </div>
-
-        <!-- 9. Issue Produksi -->
-        <div class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
-          <div>
-            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">ISSUE PRODUKSI</p>
+            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">ISSUE</p>
             <p id="kpiIssueCount" class="text-2xl font-extrabold text-orange-400 mt-1.5">0</p>
             <p id="kpiIssueSub" class="text-[11px] text-emerald-200/75 mt-1">Kolom ISSUE terisi (0 jenis)</p>
           </div>
@@ -422,6 +431,23 @@
             <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             <span>Rincian Issue</span>
           </button>
+        </div>
+      
+        <!-- 8. Keterangan (Full-Width Horizontal Bar seperti Gambar Referensi) -->
+        <div class="kpi-card-dark col-span-1 sm:col-span-2 md:col-span-3 lg:col-span-5 bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <p class="text-xs font-extrabold text-emerald-200 uppercase tracking-wider">KETERANGAN :</p>
+              <span id="kpiKetCount" class="text-2xl font-extrabold text-rose-400">0</span>
+              <span id="kpiKetSub" class="text-[11px] text-emerald-200/75">Kolom KET terisi (0 jenis)</span>
+            </div>
+            <button id="openKetModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-[#4ade80] hover:bg-[#22c55e] px-3.5 py-1.5 rounded-xl transition flex-shrink-0">
+              <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <span>Rincian Keterangan</span>
+            </button>
+          </div>
+          <!-- 7 Kategori Keterangan sejajar dalam 1 baris panjang -->
+          <div id="ketCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center"></div>
         </div>
       </section>
 
@@ -503,6 +529,29 @@
           </div>
           <div class="h-72 relative">
             <canvas id="chartTebal"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 7: Tren Proc Time (Per Minggu / Per Bulan - Opsi B: Rata-rata per SO Unik) -->
+        <div id="procTimeChartSection" class="lg:col-span-2 bg-white rounded-2xl border border-[#dbe5de] p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 id="chartProcTimeTitle" class="text-base font-bold text-[#0f2417]">Tren Proc Time — Penyelesaian per SO Unik (Per Minggu)</h3>
+              <p class="text-xs text-[#5a7564]">Rata-rata hari penyelesaian 1 SO unik (dari kolom PROC TIME atau selisih Rel Date - Tanggal) • Klik batang untuk filter periode</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="procTimeGroupSelect" class="text-xs border border-[#c7d6cc] rounded-xl px-3 py-1.5 bg-[#0f2417] text-white font-semibold cursor-pointer">
+                <option value="weekly">Per Minggu</option>
+                <option value="monthly">Per Bulan</option>
+              </select>
+              <button id="exportProcTimeRekapCardBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold bg-[#0e3a4c] hover:bg-[#15526b] text-sky-50 px-3 py-1.5 rounded-xl transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Export Rekap Proc Time (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="chartProcTime"></canvas>
           </div>
         </div>
       </section>
@@ -882,7 +931,7 @@
     <div class="bg-white rounded-2xl shadow-2xl border border-[#c7d6cc] w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#dbe5de] flex items-center justify-between bg-[#0f2417] text-white">
         <div>
-          <h3 class="text-base font-bold text-white">Rincian Issue Produksi (Kolom ISSUE)</h3>
+          <h3 class="text-base font-bold text-white">Rincian Issue (Kolom ISSUE)</h3>
           <p id="issueModalSub" class="text-xs text-amber-200/90 mt-0.5">Rekapitulasi kendala produksi berdasarkan isi kolom ISSUE pada data yang tampil</p>
         </div>
         <button id="closeIssueModalBtn" class="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-[#1a3a26] transition">
@@ -913,7 +962,7 @@
     let activeQuickFilter = "ALL";
     let drilldownFilter = null;
     let customMonthRange = null;
-    let charts = { type: null, schedule: null, trend: null, warna: null, sales: null, tebal: null };
+    let charts = { type: null, schedule: null, trend: null, warna: null, sales: null, tebal: null, procTime: null };
 
     // State Modul 2: Monitoring SO Project Forming (Sheet: Nov_Forming & Sheet8)
     let soRawData = [];
@@ -1364,6 +1413,7 @@
           if (field === "warna" && (row.warna || "TANPA WARNA") !== value) return false;
           if (field === "tanggal" && (row.tanggal || "Tanpa Tanggal") !== value) return false;
           if (field === "weekLabel" && row.weekLabel !== value) return false;
+          if (field === "monthKey" && row.monthKey !== value) return false;
           if (field === "so_status") {
             const ready = isSoReadyRow(row);
             if (value === "READY" && !ready) return false;
@@ -1465,8 +1515,177 @@
       document.getElementById("kpiKetCount").textContent = fmtNum(ketRows.length);
       document.getElementById("kpiKetSub").textContent = `Kolom KET terisi (${fmtNum(uniqueKetCategories)} jenis)`;
 
+      // Render 7 Kategori Keterangan (Jumlah SO Unik - Klik untuk Breakdown)
+      const ketCategories = [
+        { key: "BOOKING", label: "BOOKING" },
+        { key: "TUNGGU MATERIAL", label: "TUNGGU MAT." },
+        { key: "SAMPLE", label: "SAMPLE" },
+        { key: "ROS", label: "ROS" },
+        { key: "FULLWOOD", label: "FULLWOOD" },
+        { key: "KONSINYASI", label: "KONSINYASI" },
+        { key: "HOLD", label: "HOLD" }
+      ];
+      const ketGridEl = document.getElementById("ketCategoryGrid");
+      if (ketGridEl) {
+        ketGridEl.innerHTML = ketCategories.map(cat => {
+          const matched = filteredData.filter(r => String(r.ket || "").toUpperCase().includes(cat.key));
+          const uniqueSO = new Set(matched.map(r => String(r.so || "").trim()).filter(s => s && s !== "-")).size;
+          return `<button type="button" onclick="window.filterByKetKeyword('${cat.key}')" title="Klik untuk breakdown ${cat.key} (${uniqueSO} SO)" class="bg-[#0a1910]/90 hover:bg-[#1f442d] border border-[#285438] hover:border-[#4ade80] rounded-xl px-2.5 py-2 transition cursor-pointer flex flex-col items-center justify-center"><p class="text-[10px] font-bold text-emerald-100 uppercase tracking-wide whitespace-nowrap">${cat.label === 'TUNGGU MAT.' ? 'TUNGGU MATERIAL' : cat.label}</p><p class="text-lg font-extrabold text-[#4ade80] leading-tight mt-1">${fmtNum(uniqueSO)} <span class="text-[10px] font-semibold text-emerald-200/70">SO</span></p></button>`;
+        }).join("");
+      }
+
       document.getElementById("kpiIssueCount").textContent = fmtNum(issueRows.length);
       document.getElementById("kpiIssueSub").textContent = `Kolom ISSUE terisi (${fmtNum(uniqueIssueCategories)} jenis)`;
+
+      const soProcList = getUniqueSOProcTimes(filteredData);
+      const validProcVals = soProcList.map(x => x.procTime);
+      const avgProcTime = validProcVals.length > 0
+        ? validProcVals.reduce((a, b) => a + b, 0) / validProcVals.length
+        : 0;
+      const minProcTime = validProcVals.length > 0 ? Math.min(...validProcVals) : 0;
+      const maxProcTime = validProcVals.length > 0 ? Math.max(...validProcVals) : 0;
+      const procAvgEl = document.getElementById("kpiProcTimeAvg");
+      const procMinMaxEl = document.getElementById("kpiProcTimeMinMax");
+      const procSubEl = document.getElementById("kpiProcTimeSub");
+      if (procAvgEl) procAvgEl.textContent = `${fmtNum(avgProcTime, 1)} Hari`;
+      if (procMinMaxEl) procMinMaxEl.textContent = validProcVals.length > 0
+        ? `Min: ${fmtNum(minProcTime, 0)} hr • Max: ${fmtNum(maxProcTime, 0)} hr`
+        : "Min: 0 hr • Max: 0 hr";
+      if (procSubEl) procSubEl.textContent = `${fmtNum(soProcList.length)} SO unik terhitung`;
+    }
+
+
+    function getUniqueSOProcTimes(dataset) {
+      const soMap = {};
+      dataset.forEach((r, idx) => {
+        if (typeof r.procTime !== 'number' || isNaN(r.procTime) || r.procTime < 0) return;
+        const soKey = (r.so || "").trim().toUpperCase();
+        const key = soKey && soKey !== "-" && soKey !== "N/A" ? soKey : `__ROW_${idx}`;
+        if (!soMap[key]) {
+          soMap[key] = {
+            so: r.so || "-",
+            project: r.project || "-",
+            sales: r.sales || "-",
+            tanggal: r.tanggal || "-",
+            rel_date: r.rel_date || "-",
+            weekLabel: r.weekLabel || "Tanpa Tanggal",
+            monthKey: r.monthKey || "TANPA_TANGGAL",
+            monthLabel: r.monthLabel || "Tanpa Tanggal",
+            procTimeValues: [r.procTime],
+            itemCount: 1,
+            totalMeter: r.meter || 0,
+            totalBerat: r.berat || 0,
+            so_status: r.so_status || "-"
+          };
+        } else {
+          soMap[key].procTimeValues.push(r.procTime);
+          soMap[key].itemCount += 1;
+          soMap[key].totalMeter += (r.meter || 0);
+          soMap[key].totalBerat += (r.berat || 0);
+          if ((!soMap[key].tanggal || soMap[key].tanggal === "-") && r.tanggal) soMap[key].tanggal = r.tanggal;
+          if ((!soMap[key].rel_date || soMap[key].rel_date === "-") && r.rel_date) soMap[key].rel_date = r.rel_date;
+        }
+      });
+      return Object.values(soMap).map(item => ({
+        ...item,
+        procTime: item.procTimeValues.reduce((a, b) => a + b, 0) / item.procTimeValues.length
+      }));
+    }
+
+    function aggregateProcTimeByPeriod(soList, mode) {
+      const groups = {};
+      soList.forEach(item => {
+        const key = mode === "weekly" ? item.weekLabel : item.monthKey;
+        const label = mode === "weekly" ? item.weekLabel : item.monthLabel;
+        if (key === "Tanpa Tanggal" || key === "TANPA_TANGGAL" || key === "LAINNYA") return;
+        if (!groups[key]) {
+          groups[key] = { key, label, values: [], soCount: 0, totalMeter: 0, totalBerat: 0 };
+        }
+        groups[key].values.push(item.procTime);
+        groups[key].soCount += 1;
+        groups[key].totalMeter += item.totalMeter;
+        groups[key].totalBerat += item.totalBerat;
+      });
+      return Object.values(groups)
+        .sort((a, b) => a.key.localeCompare(b.key))
+        .map(g => {
+          const avg = g.values.reduce((a, b) => a + b, 0) / g.values.length;
+          const min = Math.min(...g.values);
+          const max = Math.max(...g.values);
+          return { ...g, avg, min, max };
+        });
+    }
+
+    function renderProcTimeChart() {
+      const canvas = document.getElementById("chartProcTime");
+      if (!canvas) return;
+      const modeEl = document.getElementById("procTimeGroupSelect");
+      const mode = modeEl ? modeEl.value : "weekly";
+      const titleEl = document.getElementById("chartProcTimeTitle");
+      if (titleEl) {
+        titleEl.textContent = mode === "weekly"
+          ? "Tren Proc Time — Penyelesaian per SO Unik (Per Minggu)"
+          : "Tren Proc Time — Penyelesaian per SO Unik (Per Bulan)";
+      }
+
+      const soList = getUniqueSOProcTimes(filteredData);
+      const agg = aggregateProcTimeByPeriod(soList, mode);
+
+      if (charts.procTime) charts.procTime.destroy();
+      charts.procTime = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: agg.map(x => x.label),
+          datasets: [{
+            label: "Rata-rata Proc Time (Hari)",
+            data: agg.map(x => Number(x.avg.toFixed(1))),
+            backgroundColor: agg.map(x =>
+              drilldownFilter?.field === (mode === "weekly" ? "weekLabel" : "monthKey") && drilldownFilter?.value === x.key
+                ? '#f59e0b'
+                : '#0284c7'
+            ),
+            hoverBackgroundColor: '#0369a1',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const g = agg[elements[0].index];
+              const field = mode === "weekly" ? "weekLabel" : "monthKey";
+              setDrilldownFilter(field, g.key, `${mode === 'weekly' ? 'Periode' : 'Bulan'}: ${g.label}`);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const g = agg[ctx.dataIndex];
+                  return [
+                    ` Rata-rata: ${fmtNum(g.avg, 1)} Hari`,
+                    ` Jumlah SO Unik: ${fmtNum(g.soCount)} SO`,
+                    ` Tercepat (Min): ${fmtNum(g.min, 0)} hr | Terlama (Max): ${fmtNum(g.max, 0)} hr`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'Rata-rata Hari', font: { size: 11, weight: 'bold' }, color: '#33523f' },
+              grid: { color: '#eef3ef' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '500' }, color: '#0f2417' }
+            }
+          }
+        }
+      });
     }
 
     function updateCharts() {
@@ -1768,6 +1987,9 @@
           }
         }
       });
+
+      // 7. Tren Proc Time (Per Minggu / Per Bulan)
+      renderProcTimeChart();
     }
 
     function renderTable() {
@@ -2590,24 +2812,30 @@
         sales: findExactCol(["SALES", "NAMA SALES"], 13),
         so_status: findExactCol(["SO STATUS", "STATUS SO"], 14),
         ket: findExactCol(["KET", "KETERANGAN"], 15),
-        issue: findExactCol(["ISSUE", "MASALAH"], 16)
+        issue: findExactCol(["ISSUE", "MASALAH"], 16),
+        proc_time: findExactCol(["PROC TIME", "PROC_TIME", "PROCESSING TIME", "LEAD TIME"], -1)
       };
 
       const parsedRows = [];
-      let lastNonEmptyRowIdx = headerRowIdx;
-      for (let r = rows2D.length - 1; r > headerRowIdx; r--) {
-        if (rows2D[r] && rows2D[r].some(cell => String(cell ?? "").trim() !== "")) {
-          lastNonEmptyRowIdx = r;
-          break;
-        }
-      }
+      for (let r = headerRowIdx + 1; r < rows2D.length; r++) {
+        const row = rows2D[r];
+        if (!row || row.every(cell => String(cell ?? "").trim() === "")) continue;
 
-      for (let r = headerRowIdx + 1; r <= lastNonEmptyRowIdx; r++) {
-        const row = rows2D[r] || [];
-
+        const noVal = String(row[colMap.no] || "").trim();
+        const schedRaw = String(row[colMap.schedule] || "").toUpperCase().trim();
         const so = String(row[colMap.so] || "").trim();
         const project = String(row[colMap.project] || "").trim();
         const type = String(row[colMap.type] || "").trim();
+
+        // Lewati baris total / rekapitulasi bawah (seperti TOTAL :, TUNGGU COLOR :, BOOKING :)
+        if (
+          schedRaw.includes("TOTAL") ||
+          schedRaw.includes("TUNGGU COLOR :") ||
+          (schedRaw.includes("BOOKING") && !project && !so) ||
+          (!noVal && !so && !project && !type)
+        ) {
+          continue;
+        }
 
         const tanggalFormatted = formatExcelDate(row[colMap.tanggal]);
         const relDateFormatted = formatExcelDate(row[colMap.rel_date]);
@@ -2637,7 +2865,20 @@
           sales: String(row[colMap.sales] || "").trim(),
           so_status: String(row[colMap.so_status] || "").trim(),
           ket: String(row[colMap.ket] || "").trim(),
-          issue: String(row[colMap.issue] || "").trim()
+          issue: String(row[colMap.issue] || "").trim(),
+          procTime: (() => {
+            if (colMap.proc_time !== -1 && row[colMap.proc_time] !== "" && row[colMap.proc_time] !== null && row[colMap.proc_time] !== undefined) {
+              const v = cleanNumber(row[colMap.proc_time]);
+              if (!isNaN(v) && v >= 0) return v;
+            }
+            const dStart = parseDateObj(tanggalFormatted);
+            const dEnd = parseDateObj(relDateFormatted);
+            if (dStart && dEnd) {
+              const diff = Math.round((dEnd - dStart) / (1000 * 60 * 60 * 24));
+              return diff >= 0 ? diff : null;
+            }
+            return null;
+          })()
         });
       }
       return parsedRows;
@@ -3168,6 +3409,234 @@
     });
 
     // ==========================================
+
+    function exportProcTimeRekapExcel() {
+      const soList = getUniqueSOProcTimes(filteredData);
+      if (soList.length === 0) {
+        alert("Tidak ada data Proc Time yang valid untuk di-export. Pastikan file Excel sudah diimpor dan memiliki kolom PROC TIME atau tanggal (Tanggal & Rel Date).");
+        return;
+      }
+
+      const weeklyAgg = aggregateProcTimeByPeriod(soList, "weekly");
+      const monthlyAgg = aggregateProcTimeByPeriod(soList, "monthly");
+
+      const thinBorder = {
+        top: { style: "thin", color: { rgb: "CBD5E1" } },
+        bottom: { style: "thin", color: { rgb: "CBD5E1" } },
+        left: { style: "thin", color: { rgb: "CBD5E1" } },
+        right: { style: "thin", color: { rgb: "CBD5E1" } }
+      };
+      const headerBorder = {
+        top: { style: "medium", color: { rgb: "0F2417" } },
+        bottom: { style: "medium", color: { rgb: "0F2417" } },
+        left: { style: "thin", color: { rgb: "27593A" } },
+        right: { style: "thin", color: { rgb: "27593A" } }
+      };
+      const totalBorder = {
+        top: { style: "medium", color: { rgb: "0F2417" } },
+        bottom: { style: "double", color: { rgb: "0F2417" } },
+        left: { style: "thin", color: { rgb: "CBD5E1" } },
+        right: { style: "thin", color: { rgb: "CBD5E1" } }
+      };
+
+      const styleTitleAndSubtitle = (ws, title, subtitle, colCount) => {
+        ws["A1"] = { t: "s", v: title, s: { font: { name: "Calibri", sz: 14, bold: true, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "0F2417" } }, alignment: { horizontal: "left", vertical: "center" } } };
+        ws["A2"] = { t: "s", v: subtitle, s: { font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "ECFDF5" } }, fill: { fgColor: { rgb: "163A24" } }, alignment: { horizontal: "left", vertical: "center" } } };
+        for (let c = 1; c < colCount; c++) {
+          ws[XLSX.utils.encode_cell({ r: 0, c })] = { t: "s", v: "", s: { fill: { fgColor: { rgb: "0F2417" } } } };
+          ws[XLSX.utils.encode_cell({ r: 1, c })] = { t: "s", v: "", s: { fill: { fgColor: { rgb: "163A24" } } } };
+        }
+        ws["!merges"] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: colCount - 1 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: colCount - 1 } }
+        ];
+      };
+
+      const buildAggSheet = (aggRows, titleText, periodColName) => {
+        const headers = ["NO", periodColName, "JUMLAH SO UNIK", "AVG PROC TIME (HARI)", "MIN (HARI)", "MAX (HARI)", "TOTAL PANJANG (M')", "TOTAL BERAT (KG)"];
+        const aoa = [
+          [titleText, "", "", "", "", "", "", ""],
+          [`Tanggal Export: ${new Date().toISOString().slice(0, 10)} • Basis Data: Penyelesaian per SO Unik (Opsi B)`, "", "", "", "", "", "", ""],
+          ["", "", "", "", "", "", "", ""],
+          headers
+        ];
+
+        aggRows.forEach((g, idx) => {
+          aoa.push([
+            idx + 1,
+            g.label,
+            g.soCount,
+            Number(g.avg.toFixed(1)),
+            Number(g.min.toFixed(1)),
+            Number(g.max.toFixed(1)),
+            Number(g.totalMeter.toFixed(1)),
+            Number(g.totalBerat.toFixed(0))
+          ]);
+        });
+
+        const allVals = soList.map(x => x.procTime);
+        const overallAvg = allVals.reduce((a, b) => a + b, 0) / allVals.length;
+        const overallMin = Math.min(...allVals);
+        const overallMax = Math.max(...allVals);
+        const totalMeter = aggRows.reduce((a, b) => a + b.totalMeter, 0);
+        const totalBerat = aggRows.reduce((a, b) => a + b.totalBerat, 0);
+
+        aoa.push([
+          "",
+          "TOTAL / RATA-RATA KESELURUHAN",
+          soList.length,
+          Number(overallAvg.toFixed(1)),
+          Number(overallMin.toFixed(1)),
+          Number(overallMax.toFixed(1)),
+          Number(totalMeter.toFixed(1)),
+          Number(totalBerat.toFixed(0))
+        ]);
+
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        styleTitleAndSubtitle(ws, titleText, `Tanggal Export: ${new Date().toISOString().slice(0, 10)} • Basis Data: Penyelesaian per SO Unik (Opsi B)`, headers.length);
+
+        for (let c = 0; c < headers.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: 3, c });
+          ws[ref].s = {
+            fill: { fgColor: { rgb: "0E3A4C" } },
+            font: { name: "Calibri", sz: 10, bold: true, color: { rgb: "FFFFFF" } },
+            alignment: { horizontal: c === 1 ? "left" : "center", vertical: "center", wrapText: true },
+            border: headerBorder
+          };
+        }
+
+        for (let i = 0; i < aggRows.length; i++) {
+          const rIdx = 4 + i;
+          const bg = i % 2 === 1 ? "F4F9F6" : "FFFFFF";
+          for (let c = 0; c < headers.length; c++) {
+            const ref = XLSX.utils.encode_cell({ r: rIdx, c });
+            let align = "center";
+            let bold = false;
+            let color = "1F2937";
+            let z = undefined;
+            if (c === 1) { align = "left"; bold = true; color = "0F2417"; }
+            else if (c === 2) { z = "#,##0"; }
+            else if (c === 3) { bold = true; color = "0369A1"; z = "0.0"; }
+            else if (c === 4) { color = "15803D"; z = "0.0"; }
+            else if (c === 5) { color = "B45309"; z = "0.0"; }
+            else if (c === 6) { align = "right"; z = "#,##0.0"; }
+            else if (c === 7) { align = "right"; z = "#,##0"; }
+            ws[ref].s = {
+              fill: { fgColor: { rgb: bg } },
+              font: { name: "Calibri", sz: 10, bold, color: { rgb: color } },
+              alignment: { horizontal: align, vertical: "center" },
+              border: thinBorder
+            };
+            if (z) ws[ref].z = z;
+          }
+        }
+
+        const totalRowIdx = 4 + aggRows.length;
+        for (let c = 0; c < headers.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: totalRowIdx, c });
+          let align = "center";
+          let z = undefined;
+          if (c === 1) align = "left";
+          else if (c === 2) z = "#,##0";
+          else if (c >= 3 && c <= 5) z = "0.0";
+          else if (c === 6) { align = "right"; z = "#,##0.0"; }
+          else if (c === 7) { align = "right"; z = "#,##0"; }
+          ws[ref].s = {
+            fill: { fgColor: { rgb: "DCE9DF" } },
+            font: { name: "Calibri", sz: 10, bold: true, color: { rgb: "0F2417" } },
+            alignment: { horizontal: align, vertical: "center" },
+            border: totalBorder
+          };
+          if (z) ws[ref].z = z;
+        }
+
+        ws["!cols"] = [
+          { wch: 6 }, { wch: 28 }, { wch: 16 }, { wch: 20 },
+          { wch: 13 }, { wch: 13 }, { wch: 18 }, { wch: 18 }
+        ];
+        ws["!rows"] = [{ hpt: 28 }, { hpt: 18 }, { hpt: 10 }, { hpt: 26 }, ...aggRows.map(() => ({ hpt: 21 })), { hpt: 24 }];
+        ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 3, c: 0 }, e: { r: 3 + aggRows.length, c: headers.length - 1 } }) };
+        return ws;
+      };
+
+      // Sheet 3: Detail per SO Unik
+      const detailHeaders = ["NO", "NO. SO", "NAMA PROJECT", "SALES", "TANGGAL", "REL DATE", "MINGGU", "BULAN", "JML ITEM", "PROC TIME (HARI)", "PANJANG (M')", "BERAT (KG)", "SO STATUS"];
+      const detailAoa = [
+        ["DETAIL PROC TIME PER SO UNIK", "", "", "", "", "", "", "", "", "", "", "", ""],
+        [`Tanggal Export: ${new Date().toISOString().slice(0, 10)} • Total: ${soList.length} SO Unik`, "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+        detailHeaders
+      ];
+      const sortedSO = [...soList].sort((a, b) => b.procTime - a.procTime);
+      sortedSO.forEach((s, idx) => {
+        detailAoa.push([
+          idx + 1,
+          s.so,
+          s.project,
+          s.sales,
+          s.tanggal,
+          s.rel_date,
+          s.weekLabel,
+          s.monthLabel,
+          s.itemCount,
+          Number(s.procTime.toFixed(1)),
+          Number(s.totalMeter.toFixed(1)),
+          Number(s.totalBerat.toFixed(0)),
+          s.so_status
+        ]);
+      });
+
+      const wsDetail = XLSX.utils.aoa_to_sheet(detailAoa);
+      styleTitleAndSubtitle(wsDetail, "DETAIL PROC TIME PER SO UNIK", `Tanggal Export: ${new Date().toISOString().slice(0, 10)} • Total: ${soList.length} SO Unik (diurutkan dari terlama)`, detailHeaders.length);
+      for (let c = 0; c < detailHeaders.length; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 3, c });
+        wsDetail[ref].s = {
+          fill: { fgColor: { rgb: "0F2417" } },
+          font: { name: "Calibri", sz: 10, bold: true, color: { rgb: "ECFDF5" } },
+          alignment: { horizontal: (c === 2 || c === 3) ? "left" : "center", vertical: "center", wrapText: true },
+          border: headerBorder
+        };
+      }
+      for (let i = 0; i < sortedSO.length; i++) {
+        const rIdx = 4 + i;
+        const bg = i % 2 === 1 ? "F8FBF9" : "FFFFFF";
+        for (let c = 0; c < detailHeaders.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: rIdx, c });
+          let align = "left";
+          let bold = false;
+          let color = "33523F";
+          let z = undefined;
+          if (c === 0 || c === 4 || c === 5 || c === 8 || c === 9 || c === 12) align = "center";
+          if (c === 1 || c === 2) { bold = true; color = "0F2417"; }
+          if (c === 8) z = "#,##0";
+          if (c === 9) { bold = true; color = sortedSO[i].procTime > 7 ? "BE123C" : "0369A1"; z = "0.0"; }
+          if (c === 10) { align = "right"; z = "#,##0.0"; }
+          if (c === 11) { align = "right"; z = "#,##0"; }
+          wsDetail[ref].s = {
+            fill: { fgColor: { rgb: bg } },
+            font: { name: "Calibri", sz: 10, bold, color: { rgb: color } },
+            alignment: { horizontal: align, vertical: "center" },
+            border: thinBorder
+          };
+          if (z) wsDetail[ref].z = z;
+        }
+      }
+      wsDetail["!cols"] = [
+        { wch: 6 }, { wch: 15 }, { wch: 32 }, { wch: 16 }, { wch: 13 }, { wch: 13 },
+        { wch: 18 }, { wch: 18 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 14 }, { wch: 14 }
+      ];
+      wsDetail["!rows"] = [{ hpt: 28 }, { hpt: 18 }, { hpt: 10 }, { hpt: 26 }, ...sortedSO.map(() => ({ hpt: 20 }))];
+      wsDetail["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 3, c: 0 }, e: { r: 3 + sortedSO.length, c: detailHeaders.length - 1 } }) };
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, buildAggSheet(weeklyAgg, "REKAP PROC TIME PER MINGGU", "PERIODE MINGGU"), "Rekap Mingguan");
+      XLSX.utils.book_append_sheet(wb, buildAggSheet(monthlyAgg, "REKAP PROC TIME PER BULAN", "BULAN"), "Rekap Bulanan");
+      XLSX.utils.book_append_sheet(wb, wsDetail, "Detail per SO");
+
+      const dateTag = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `Rekap_Proc_Time_SO_${dateTag}.xlsx`);
+    }
+
     // 10. EVENT LISTENERS
     // ==========================================
     document.getElementById("monthFilterSelect").addEventListener("change", function() {
@@ -3231,6 +3700,14 @@
     document.getElementById("sortSelect").addEventListener("change", applyFilters);
     document.getElementById("typeMetricSelect").addEventListener("change", updateCharts);
     document.getElementById("trendGroupSelect").addEventListener("change", updateCharts);
+    document.getElementById("procTimeGroupSelect").addEventListener("change", renderProcTimeChart);
+    document.getElementById("exportProcTimeRekapBtn").addEventListener("click", exportProcTimeRekapExcel);
+    document.getElementById("exportProcTimeRekapCardBtn").addEventListener("click", exportProcTimeRekapExcel);
+    document.getElementById("cardProcTime").addEventListener("click", () => {
+      const sec = document.getElementById("procTimeChartSection");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
 
     document.getElementById("soSortSelect").addEventListener("change", applySoFilters);
     document.getElementById("soTypeMetricSelect").addEventListener("change", updateSoCharts);
@@ -3425,13 +3902,13 @@
         sidebarNav.classList.remove("-translate-x-full");
         sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
         sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
-        appContentWrapper.classList.add("lg:pl-72");
+        // appContentWrapper.classList.add("lg:pl-72"); // disabled to prevent reflow lag
         openSidebarBtn.classList.add("opacity-0", "pointer-events-none");
       } else {
         sidebarNav.classList.add("-translate-x-full");
         sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
         sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
-        appContentWrapper.classList.remove("lg:pl-72");
+        // appContentWrapper.classList.remove("lg:pl-72"); // disabled to prevent reflow lag
         openSidebarBtn.classList.remove("opacity-0", "pointer-events-none");
       }
     }
@@ -3460,6 +3937,16 @@
 
     // Render kondisi awal (semua 0)
     applyFilters();
+  
+    window.filterByKetKeyword = function(keyword) {
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.value = keyword;
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        const tbl = document.getElementById("tableBody") || document.querySelector("table");
+        if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
   </script>
   </div>
 </body>
