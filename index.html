@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITORING SCHEDULE FORMING (V23) — FUMIRA</title>
+  <title>MONITORING SCHEDULE FORMING (V24) — FUMIRA</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js & DataLabels Plugin -->
@@ -64,8 +64,8 @@
       transform: translate3d(0, 0, 0);
     }
     #appContentWrapper {
-      transition: none !important;
-      will-change: auto;
+      transition: padding-left 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: padding-left;
     }
     #sidebarBackdrop {
       transition: opacity 0.22s ease;
@@ -201,10 +201,6 @@
           <span>Export Hasil Filter</span>
         </button>
 
-        <button id="exportProcTimeRekapBtn" type="button" title="Export Rekap Proc Time (Per Minggu, Per Bulan & Detail per SO)" class="inline-flex items-center gap-1.5 bg-[#0e3a4c] hover:bg-[#15526b] border border-sky-400/40 text-sky-50 text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
-          <svg class="w-4 h-4 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Export Rekap Proc Time</span>
-        </button>
       </div>
     </div>
   </header>
@@ -3701,7 +3697,7 @@
     document.getElementById("typeMetricSelect").addEventListener("change", updateCharts);
     document.getElementById("trendGroupSelect").addEventListener("change", updateCharts);
     document.getElementById("procTimeGroupSelect").addEventListener("change", renderProcTimeChart);
-    document.getElementById("exportProcTimeRekapBtn").addEventListener("click", exportProcTimeRekapExcel);
+    // Top navbar exportProcTimeRekapBtn removed
     document.getElementById("exportProcTimeRekapCardBtn").addEventListener("click", exportProcTimeRekapExcel);
     document.getElementById("cardProcTime").addEventListener("click", () => {
       const sec = document.getElementById("procTimeChartSection");
@@ -3902,13 +3898,13 @@
         sidebarNav.classList.remove("-translate-x-full");
         sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
         sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
-        // appContentWrapper.classList.add("lg:pl-72"); // disabled to prevent reflow lag
+        appContentWrapper.classList.add("lg:pl-72");
         openSidebarBtn.classList.add("opacity-0", "pointer-events-none");
       } else {
         sidebarNav.classList.add("-translate-x-full");
         sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
         sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
-        // appContentWrapper.classList.remove("lg:pl-72"); // disabled to prevent reflow lag
+        appContentWrapper.classList.remove("lg:pl-72");
         openSidebarBtn.classList.remove("opacity-0", "pointer-events-none");
       }
     }
