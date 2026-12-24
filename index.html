@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITORING SCHEDULE FORMING (V24) — FUMIRA</title>
+  <title>MONITORING SCHEDULE FORMING (V31) — FUMIRA</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js & DataLabels Plugin -->
@@ -147,9 +147,20 @@
     </div>
 
     <!-- Footer Sidebar -->
-    <div class="p-4 border-t border-emerald-900/70 bg-[#07120b]/60">
-      <p class="text-[11px] font-semibold text-emerald-300/80">PT FUMIRA</p>
-      <p id="sidebarFooterModule" class="text-[10px] text-emerald-200/50 mt-0.5">MONITORING SCHEDULE FORMING</p>
+    <div class="p-4 border-t border-emerald-900/70 bg-[#07120b]/60 space-y-2.5">
+      <div>
+        <p class="text-[11px] font-semibold text-emerald-300/80">PT FUMIRA</p>
+        <p id="sidebarFooterModule" class="text-[10px] text-emerald-200/50 mt-0.5">MONITORING SCHEDULE FORMING</p>
+      </div>
+      <div class="pt-2 border-t border-emerald-900/60 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5 text-emerald-100/90 min-w-0">
+          <svg class="w-3.5 h-3.5 text-[#4ade80] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span id="sidebarClockDate" class="font-medium truncate">-</span>
+        </div>
+        <span id="sidebarClockTime" class="font-bold text-[#4ade80] tabular-nums bg-[#122b1c] px-2 py-0.5 rounded-md border border-[#244f34] flex-shrink-0">--:--:--</span>
+      </div>
     </div>
   </aside>
 
@@ -321,8 +332,121 @@
     <!-- KONTEN MODUL 1: MONITORING SCHEDULE FORMING (VERSI V17 UTUH)          -->
     <!-- ===================================================================== -->
     <div id="moduleScheduleView" class="space-y-6">
-      <!-- KPI Cards (9 Kartu Seragam Hijau Gelap, Interaktif) -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <!-- Card STOCK MATERIAL (STOCK MAT) -->
+      <section id="stockMatSection" class="bg-white rounded-2xl border border-[#dbe5de] p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e]"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0f2417] tracking-tight">STOCK MATERIAL (STOCK MAT)</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-[#15803d] border border-emerald-200">Data Stock</span>
+          </div>
+          <span class="text-[11px] font-medium text-[#5a7564]">Cold Rolled Coil (CRC) & Galvanized Iron (GI)</span>
+        </div>
+
+        <!-- Tabel 1: CRC -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#15803d]">STOCK MAT — COLD ROLLED COIL (CRC)</p>
+          <div class="overflow-x-auto rounded-xl border border-[#dbe5de]">
+            <table class="min-w-full text-xs text-center border-collapse">
+              <thead>
+                <tr class="bg-[#0f2417] text-emerald-50 font-bold">
+                  <th class="px-3 py-2 text-left w-24 border-r border-[#244f34]">TEBAL (mm)</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.25</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.30</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.35</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.40</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.45</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.50</th>
+                  <th class="px-3 py-2 border-r border-[#244f34]">0.60</th>
+                  <th class="px-3 py-2">0.70</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-[#f8fbf9] font-bold text-[#0f2417]">
+                  <td class="px-3 py-2.5 text-left border-r border-[#dbe5de]">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#dcfce7] text-[#166534] border border-[#bbf7d0]">CRC</span>
+                  </td>
+                  <td id="crc-0.25" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.30" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.35" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.40" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.45" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.50" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.60" class="px-3 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="crc-0.70" class="px-3 py-2.5 tabular-nums">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabel 2: GI -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#15803d]">STOCK MAT — GALVANIZED IRON (GI)</p>
+          <div class="overflow-x-auto rounded-xl border border-[#dbe5de]">
+            <table class="min-w-full text-xs text-center border-collapse">
+              <thead>
+                <tr class="bg-[#0f2417] text-emerald-50 font-bold">
+                  <th class="px-2.5 py-2 text-left w-20 border-r border-[#244f34]">TEBAL</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.25</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.30</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.35</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.40</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.45</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.50</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.60</th>
+                  <th colspan="2" class="px-2 py-2">0.70</th>
+                </tr>
+                <tr class="bg-[#e6f2ea] text-[#1e422c] font-bold text-[10px] border-t border-[#c3d8c8]">
+                  <th class="px-2.5 py-1.5 text-left border-r border-[#c3d8c8]">SPEC</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5 border-r border-[#c3d8c8]">SPM</th>
+                  <th class="px-2 py-1.5 border-r border-[#dbe5de]">CHRO</th>
+                  <th class="px-2 py-1.5">SPM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-[#f8fbf9] font-bold text-[#0f2417] border-t border-[#dbe5de]">
+                  <td class="px-2.5 py-2.5 text-left border-r border-[#c3d8c8]">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-100 text-[#0f2417] border border-emerald-300">GI</span>
+                  </td>
+                  <td id="gi-chro-0.25" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.25" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.30" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.30" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.35" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.35" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.40" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.40" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.45" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.45" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.50" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.50" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.60" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.60" class="px-2 py-2.5 border-r border-[#c3d8c8] tabular-nums">0</td>
+                  <td id="gi-chro-0.70" class="px-2 py-2.5 border-r border-[#dbe5de] tabular-nums">0</td>
+                  <td id="gi-spm-0.70" class="px-2 py-2.5 tabular-nums">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Cards (8 Kartu Utama + Bar Keterangan & Issue Terpadu) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <!-- 1. Total Item / SO -->
         <div id="cardTotal" class="kpi-card-dark cursor-pointer bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between" title="Klik untuk menampilkan semua item">
           <div>
@@ -376,7 +500,17 @@
           <p id="kpiScheduledSub" class="text-[11px] text-emerald-200/80 font-medium mt-3">On Schedule: 0 (0%)</p>
         </div>
 
-        <!-- 6. SO Status (Ready & Belum Ready) -->
+        <!-- 6. Proc Time (Average per SO Unik - Opsi B) [Ditukar dengan SO Status] -->
+        <div id="cardProcTime" class="kpi-card-dark cursor-pointer bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between" title="Klik untuk melihat grafik Tren Proc Time">
+          <div>
+            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">PROC TIME (AVG / SO)</p>
+            <p id="kpiProcTimeAvg" class="text-2xl font-extrabold text-sky-300 mt-1.5">0,0 Hari</p>
+            <p id="kpiProcTimeMinMax" class="text-[10px] text-emerald-200/75 mt-1">Min: 0 hr • Max: 0 hr</p>
+          </div>
+          <p id="kpiProcTimeSub" class="text-[11px] text-[#4ade80] font-medium mt-2">0 SO unik terhitung</p>
+        </div>
+
+        <!-- 7. SO Status (Ready & Belum Ready) [Ditukar dengan Proc Time] -->
         <div id="cardSoStatus" class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
           <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">SO STATUS</p>
           <div class="my-1.5 flex items-baseline justify-between gap-2">
@@ -393,17 +527,24 @@
           <p id="kpiSoStatusSub" class="text-[11px] text-[#4ade80] font-medium">0% sudah Ready</p>
         </div>
 
-        <!-- 6b. Proc Time (Average per SO Unik - Opsi B) -->
-        <div id="cardProcTime" class="kpi-card-dark cursor-pointer bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between" title="Klik untuk melihat grafik Tren Proc Time">
-          <div>
-            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">PROC TIME (AVG / SO)</p>
-            <p id="kpiProcTimeAvg" class="text-2xl font-extrabold text-sky-300 mt-1.5">0,0 Hari</p>
-            <p id="kpiProcTimeMinMax" class="text-[10px] text-emerald-200/75 mt-1">Min: 0 hr • Max: 0 hr</p>
+        <!-- 8. Delivery (Dari File Excel Terbaru - Kolom Delivery) -->
+        <div id="cardDelivery" class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
+          <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">DELIVERY</p>
+          <div class="my-1.5 flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-semibold text-[#4ade80] block">Sudah Kirim</span>
+              <span id="kpiDeliverySudahCount" class="text-lg font-extrabold text-white">0</span>
+            </div>
+            <div class="h-7 w-px bg-[#285438]"></div>
+            <div class="text-right">
+              <span class="text-[10px] font-semibold text-amber-300 block">Belum Kirim</span>
+              <span id="kpiDeliveryBelumCount" class="text-lg font-extrabold text-amber-400">0</span>
+            </div>
           </div>
-          <p id="kpiProcTimeSub" class="text-[11px] text-[#4ade80] font-medium mt-2">0 SO unik terhitung</p>
+          <p id="kpiDeliverySub" class="text-[11px] text-[#4ade80] font-medium">0% sudah terkirim</p>
         </div>
 
-        <!-- 7. Nama Sales -->
+        <!-- 9. Nama Sales -->
         <div class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
           <div>
             <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">NAMA SALES</p>
@@ -416,34 +557,35 @@
           </button>
         </div>
 
-        <!-- 9. Issue -->
-        <div class="kpi-card-dark bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col justify-between">
-          <div>
-            <p class="text-[11px] font-semibold text-emerald-200/80 uppercase tracking-wide">ISSUE</p>
-            <p id="kpiIssueCount" class="text-2xl font-extrabold text-orange-400 mt-1.5">0</p>
-            <p id="kpiIssueSub" class="text-[11px] text-emerald-200/75 mt-1">Kolom ISSUE terisi (0 jenis)</p>
-          </div>
-          <button id="openIssueModalBtn" type="button" class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-amber-400 hover:bg-amber-300 px-2.5 py-1.5 rounded-xl transition">
-            <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            <span>Rincian Issue</span>
-          </button>
-        </div>
-      
-        <!-- 8. Keterangan (Full-Width Horizontal Bar seperti Gambar Referensi) -->
-        <div class="kpi-card-dark col-span-1 sm:col-span-2 md:col-span-3 lg:col-span-5 bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col gap-3">
+        <!-- 10. Keterangan & Issue Terpadu (Card Issue dipindahkan ke dalam Card Keterangan) -->
+        <div class="kpi-card-dark col-span-1 sm:col-span-2 lg:col-span-3 bg-gradient-to-br from-[#0e2216] to-[#173623] text-white rounded-2xl border border-[#244f34] p-4 shadow-md flex flex-col gap-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p class="text-xs font-extrabold text-emerald-200 uppercase tracking-wider">KETERANGAN :</p>
-              <span id="kpiKetCount" class="text-2xl font-extrabold text-rose-400">0</span>
-              <span id="kpiKetSub" class="text-[11px] text-emerald-200/75">Kolom KET terisi (0 jenis)</span>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <p class="text-xs font-extrabold text-emerald-200 uppercase tracking-wider">KETERANGAN :</p>
+                <span id="kpiKetCount" class="text-2xl font-extrabold text-rose-400">0</span>
+                <span id="kpiKetSub" class="text-[11px] text-emerald-200/75">Kolom KET terisi (0 jenis)</span>
+              </div>
+              <div class="h-5 w-px bg-[#285438] hidden sm:block"></div>
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <p class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">ISSUE :</p>
+                <span id="kpiIssueCount" class="text-2xl font-extrabold text-orange-400">0</span>
+                <span id="kpiIssueSub" class="text-[11px] text-emerald-200/75">Kolom ISSUE terisi (0 jenis)</span>
+              </div>
             </div>
-            <button id="openKetModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-[#4ade80] hover:bg-[#22c55e] px-3.5 py-1.5 rounded-xl transition flex-shrink-0">
-              <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-              <span>Rincian Keterangan</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+              <button id="openKetModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-[#4ade80] hover:bg-[#22c55e] px-3 py-1.5 rounded-xl transition">
+                <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span>Rincian Keterangan</span>
+              </button>
+              <button id="openIssueModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#07180d] bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-xl transition">
+                <svg class="w-3.5 h-3.5 text-[#07180d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span>Rincian Issue</span>
+              </button>
+            </div>
           </div>
           <!-- 7 Kategori Keterangan sejajar dalam 1 baris panjang -->
-          <div id="ketCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center"></div>
+          <div id="ketCategoryGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center"></div>
         </div>
       </section>
 
@@ -1523,15 +1665,31 @@
       ];
       const ketGridEl = document.getElementById("ketCategoryGrid");
       if (ketGridEl) {
-        ketGridEl.innerHTML = ketCategories.map(cat => {
+        const ketCardsHtml = ketCategories.map(cat => {
           const matched = filteredData.filter(r => String(r.ket || "").toUpperCase().includes(cat.key));
           const uniqueSO = new Set(matched.map(r => String(r.so || "").trim()).filter(s => s && s !== "-")).size;
           return `<button type="button" onclick="window.filterByKetKeyword('${cat.key}')" title="Klik untuk breakdown ${cat.key} (${uniqueSO} SO)" class="bg-[#0a1910]/90 hover:bg-[#1f442d] border border-[#285438] hover:border-[#4ade80] rounded-xl px-2.5 py-2 transition cursor-pointer flex flex-col items-center justify-center"><p class="text-[10px] font-bold text-emerald-100 uppercase tracking-wide whitespace-nowrap">${cat.label}</p><p class="text-lg font-extrabold text-[#4ade80] leading-tight mt-1">${fmtNum(uniqueSO)} <span class="text-[10px] font-semibold text-emerald-200/70">SO</span></p></button>`;
         }).join("");
+        const issueUniqueSO = new Set(issueRows.map(r => String(r.so || "").trim()).filter(s => s && s !== "-")).size;
+        const issueCardHtml = `<button type="button" onclick="openIssueModal()" title="Klik untuk rincian ISSUE (${issueUniqueSO} SO)" class="bg-[#0a1910]/90 hover:bg-[#3d2e12] border border-amber-500/60 hover:border-amber-400 rounded-xl px-2.5 py-2 transition cursor-pointer flex flex-col items-center justify-center"><p class="text-[10px] font-bold text-amber-300 uppercase tracking-wide whitespace-nowrap">ISSUE</p><p class="text-lg font-extrabold text-orange-400 leading-tight mt-1">${fmtNum(issueUniqueSO)} <span class="text-[10px] font-semibold text-amber-200/70">SO</span></p></button>`;
+        ketGridEl.innerHTML = ketCardsHtml + issueCardHtml;
       }
 
       document.getElementById("kpiIssueCount").textContent = fmtNum(issueRows.length);
       document.getElementById("kpiIssueSub").textContent = `Kolom ISSUE terisi (${fmtNum(uniqueIssueCategories)} jenis)`;
+
+      // Delivery Card (tersinkron dari kolom DELIVERY sheet Plan, atau fallback Nov_Forming jika kolom kosong)
+      const planHasDeliveryCol = filteredData.some(r => (r.delivery || "").trim() !== "" && (r.delivery || "").trim() !== "-");
+      const delvSource = planHasDeliveryCol ? filteredData : (soRawData.length > 0 ? soRawData : []);
+      const delvSudah = delvSource.filter(isSoProjectDelivered).length;
+      const delvBelum = delvSource.length - delvSudah;
+      const delvPct = delvSource.length > 0 ? ((delvSudah / delvSource.length) * 100).toFixed(1) : "0";
+      const delvSudahEl = document.getElementById("kpiDeliverySudahCount");
+      const delvBelumEl = document.getElementById("kpiDeliveryBelumCount");
+      const delvSubEl = document.getElementById("kpiDeliverySub");
+      if (delvSudahEl) delvSudahEl.textContent = fmtNum(delvSudah);
+      if (delvBelumEl) delvBelumEl.textContent = fmtNum(delvBelum);
+      if (delvSubEl) delvSubEl.textContent = delvSource.length > 0 ? `${delvPct}% sudah terkirim` : "Belum ada data Delivery";
 
       const soProcList = getUniqueSOProcTimes(filteredData);
       const validProcVals = soProcList.map(x => x.procTime);
@@ -1638,9 +1796,9 @@
             backgroundColor: agg.map(x =>
               drilldownFilter?.field === (mode === "weekly" ? "weekLabel" : "monthKey") && drilldownFilter?.value === x.key
                 ? '#f59e0b'
-                : '#0284c7'
+                : '#15803d'
             ),
-            hoverBackgroundColor: '#0369a1',
+            hoverBackgroundColor: '#0f2417',
             borderRadius: 6
           }]
         },
@@ -1670,15 +1828,8 @@
             }
           },
           scales: {
-            y: {
-              beginAtZero: true,
-              title: { display: true, text: 'Rata-rata Hari', font: { size: 11, weight: 'bold' }, color: '#33523f' },
-              grid: { color: '#eef3ef' }
-            },
-            x: {
-              grid: { display: false },
-              ticks: { font: { size: 11, weight: '500' }, color: '#0f2417' }
-            }
+            y: { beginAtZero: true, grid: { color: '#eef3ef' } },
+            x: { grid: { display: false } }
           }
         }
       });
@@ -2807,9 +2958,10 @@
         berat: findExactCol(["BERAT", "KG"], 12),
         sales: findExactCol(["SALES", "NAMA SALES"], 13),
         so_status: findExactCol(["SO STATUS", "STATUS SO"], 14),
-        ket: findExactCol(["KET", "KETERANGAN"], 15),
-        issue: findExactCol(["ISSUE", "MASALAH"], 16),
-        proc_time: findExactCol(["PROC TIME", "PROC_TIME", "PROCESSING TIME", "LEAD TIME"], -1)
+        delivery: findExactCol(["DELIVERY", "DELV", "STATUS DELIVERY"], 16),
+        ket: findExactCol(["KET", "KETERANGAN"], 17),
+        issue: findExactCol(["ISSUE", "MASALAH"], 18),
+        proc_time: findExactCol(["PROC TIME", "PROC_TIME", "PROCESSING TIME", "LEAD TIME"], 15)
       };
 
       const parsedRows = [];
@@ -2860,6 +3012,7 @@
           berat: cleanNumber(row[colMap.berat]),
           sales: String(row[colMap.sales] || "").trim(),
           so_status: String(row[colMap.so_status] || "").trim(),
+          delivery: String(row[colMap.delivery] || "").trim(),
           ket: String(row[colMap.ket] || "").trim(),
           issue: String(row[colMap.issue] || "").trim(),
           procTime: (() => {
@@ -3051,6 +3204,8 @@
           const parsedPlan = parsePlanSheet(workbook);
           const parsedNovForming = parseNovFormingSheet(workbook);
           const parsedRekap = parseSheet8Rekap(workbook);
+          stockMatData = parseStockMatSheet(workbook);
+          renderStockMat();
 
           if (parsedPlan.length === 0 && parsedNovForming.rows.length === 0) {
             alert("Tidak ditemukan data valid pada sheet Plan maupun sheet Nov_Forming.");
@@ -3931,8 +4086,148 @@
       });
     });
 
+
+    // ==========================================
+    // STOCK MATERIAL (CRC & GI) - DEFAULT 0
+    // ==========================================
+    const STOCK_TEBAL_LIST = ["0.25", "0.30", "0.35", "0.40", "0.45", "0.50", "0.60", "0.70"];
+
+    function createEmptyStockMat() {
+      const crc = {};
+      const gi = {};
+      STOCK_TEBAL_LIST.forEach(t => {
+        crc[t] = 0;
+        gi[t] = { CHRO: 0, SPM: 0 };
+      });
+      return { crc, gi };
+    }
+
+    let stockMatData = createEmptyStockMat();
+
+    function renderStockMat() {
+      STOCK_TEBAL_LIST.forEach(tebal => {
+        const elCRC = document.getElementById(`crc-${tebal}`);
+        if (elCRC) elCRC.textContent = fmtNum(stockMatData.crc[tebal] || 0, 0);
+
+        const elGIChro = document.getElementById(`gi-chro-${tebal}`);
+        const elGISpm = document.getElementById(`gi-spm-${tebal}`);
+        if (elGIChro) elGIChro.textContent = fmtNum((stockMatData.gi[tebal] && stockMatData.gi[tebal].CHRO) || 0, 0);
+        if (elGISpm) elGISpm.textContent = fmtNum((stockMatData.gi[tebal] && stockMatData.gi[tebal].SPM) || 0, 0);
+      });
+    }
+
+    function parseStockMatSheet(workbook) {
+      const empty = createEmptyStockMat();
+      // Prioritaskan sheet 'Plan' (karena tabel STOCK MAT CRC & GI berada di sisi kanan sheet Plan),
+      // namun tetap dukung jika suatu saat dipindah ke sheet khusus bernama stock/stok/crc/gi.
+      const planSheetName = workbook.SheetNames.find(s => s.trim().toLowerCase() === "plan");
+      const dedicatedSheetName = workbook.SheetNames.find(s => {
+        const u = s.trim().toLowerCase();
+        return u.includes("stock") || u.includes("stok") || u === "crc" || u === "gi";
+      });
+
+      const candidateSheets = [];
+      if (dedicatedSheetName) candidateSheets.push(dedicatedSheetName);
+      if (planSheetName && planSheetName !== dedicatedSheetName) candidateSheets.push(planSheetName);
+
+      for (const sName of candidateSheets) {
+        const ws = workbook.Sheets[sName];
+        const rows2D = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+        if (!rows2D || rows2D.length === 0) continue;
+
+        let foundCRC = false;
+        let foundGI = false;
+
+        // Batasi pencarian di 40 baris pertama agar cepat dan tidak salah baca baris bawah
+        const maxRow = Math.min(40, rows2D.length);
+        for (let i = 0; i < maxRow; i++) {
+          const row = rows2D[i] || [];
+
+          // Cari sel yang persis bertuliskan "CRC" (pada sheet Plan ada di kolom index 21 / V)
+          const crcIdx = row.findIndex(c => String(c || "").toUpperCase().trim() === "CRC");
+          if (crcIdx !== -1 && !foundCRC) {
+            const prevRow = rows2D[i - 1] || [];
+            let matchedByHeader = false;
+            for (let c = crcIdx + 1; c < row.length; c++) {
+              const hVal = String(prevRow[c] || "").replace(",", ".").trim();
+              const numH = parseFloat(hVal);
+              const matchedTebal = !isNaN(numH) ? STOCK_TEBAL_LIST.find(t => Math.abs(parseFloat(t) - numH) < 0.001) : null;
+              if (matchedTebal) {
+                empty.crc[matchedTebal] = cleanNumber(row[c]);
+                matchedByHeader = true;
+              }
+            }
+            if (!matchedByHeader) {
+              STOCK_TEBAL_LIST.forEach((t, idx) => {
+                const colIdx = crcIdx + 1 + idx;
+                if (colIdx < row.length) empty.crc[t] = cleanNumber(row[colIdx]);
+              });
+            }
+            foundCRC = true;
+          }
+
+          // Cari sel yang persis bertuliskan "GI" yang benar-benar berada pada tabel STOCK MAT
+          // (baris di atasnya harus memiliki "SPEC" di kolom yang sama atau "CHRO" di kolom sebelahnya,
+          // agar tidak salah membaca teks "GI" dari kolom tabel utama seperti Warna/Type/Project).
+          if (!foundGI) {
+            const prevRow = rows2D[i - 1] || [];
+            for (let c = 0; c < row.length; c++) {
+              const cellVal = String(row[c] || "").toUpperCase().trim();
+              if (cellVal !== "GI") continue;
+
+              const prevSame = String(prevRow[c] || "").toUpperCase().trim();
+              const prevNext = String(prevRow[c + 1] || "").toUpperCase().trim();
+              const isStockMatGI = prevSame === "SPEC" || prevNext === "CHRO" || prevNext === "SPM";
+              if (!isStockMatGI) continue;
+
+              STOCK_TEBAL_LIST.forEach((t, idx) => {
+                const chroIdx = c + 1 + (idx * 2);
+                const spmIdx = chroIdx + 1;
+                if (chroIdx < row.length) empty.gi[t].CHRO = cleanNumber(row[chroIdx]);
+                if (spmIdx < row.length) empty.gi[t].SPM = cleanNumber(row[spmIdx]);
+              });
+              foundGI = true;
+              break;
+            }
+          }
+
+          if (foundCRC && foundGI) break;
+        }
+
+        if (foundCRC || foundGI) return empty;
+      }
+
+      return empty;
+    }
+
     // Render kondisi awal (semua 0)
+    renderStockMat();
     applyFilters();
+
+    // Live Clock di bagian paling bawah Sidebar
+    function updateSidebarClock() {
+      const now = new Date();
+      const dateEl = document.getElementById("sidebarClockDate");
+      const timeEl = document.getElementById("sidebarClockTime");
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        });
+      }
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).replace(/\./g, ":");
+      }
+    }
+    updateSidebarClock();
+    setInterval(updateSidebarClock, 1000);
+
   
     window.filterByKetKeyword = function(keyword) {
       const searchInput = document.getElementById("searchInput");
