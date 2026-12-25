@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MONITORING SCHEDULE FORMING (V31) — FUMIRA</title>
+  <title>MONITORING SCHEDULE FORMING (V33) — FUMIRA</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js & DataLabels Plugin -->
@@ -77,6 +77,116 @@
     .sidebar-nav-item:hover {
       transform: translateX(3px);
     }
+
+    /* === DARK MODE (DEEP FOREST GREEN THEME) === */
+    body.dark-mode {
+      background-color: #07120b !important;
+      color: #e6f4ea !important;
+    }
+    body.dark-mode ::-webkit-scrollbar-track { background: #0a1910; }
+    body.dark-mode ::-webkit-scrollbar-thumb { background: #1e422c; }
+    body.dark-mode ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+
+    /* Cards & Panels */
+    body.dark-mode section.bg-white,
+    body.dark-mode div.bg-white,
+    body.dark-mode .bg-white {
+      background-color: #0d2015 !important;
+      border-color: #1e422c !important;
+      color: #e6f4ea !important;
+    }
+    body.dark-mode .bg-\[\#f9fcfa\],
+    body.dark-mode .bg-\[\#f8fbf9\],
+    body.dark-mode .bg-\[\#f4f8f5\],
+    body.dark-mode .bg-\[\#f4f9f6\] {
+      background-color: #11291b !important;
+      border-color: #1e422c !important;
+      color: #e6f4ea !important;
+    }
+    body.dark-mode .bg-\[\#e6f2ea\] {
+      background-color: #163322 !important;
+      color: #bbf7d0 !important;
+      border-color: #244f34 !important;
+    }
+    body.dark-mode .bg-\[\#dce9df\] {
+      background-color: #122b1c !important;
+      color: #e6f4ea !important;
+      border-color: #244f34 !important;
+    }
+
+    /* Typography */
+    body.dark-mode .text-\[\#0f2417\] { color: #f0fdf4 !important; }
+    body.dark-mode .text-\[\#1e422c\] { color: #bbf7d0 !important; }
+    body.dark-mode .text-\[\#2c4c38\] { color: #86efac !important; }
+    body.dark-mode .text-\[\#33523f\] { color: #a7f3d0 !important; }
+    body.dark-mode .text-\[\#5a7564\] { color: #6ee7b7 !important; opacity: 0.75; }
+    body.dark-mode .text-\[\#789181\] { color: #86a392 !important; }
+
+    /* Borders & Dividers */
+    body.dark-mode .border-\[\#dbe5de\],
+    body.dark-mode .border-\[\#e2ebe5\],
+    body.dark-mode .border-\[\#edf3ef\],
+    body.dark-mode .border-\[\#c7d6cc\],
+    body.dark-mode .border-\[\#c3d8c8\],
+    body.dark-mode .border-\[\#b8c9bc\] {
+      border-color: #1e422c !important;
+    }
+    body.dark-mode .divide-\[\#e2ebe5\] > :not([hidden]) ~ :not([hidden]),
+    body.dark-mode .divide-\[\#edf3ef\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #183524 !important;
+    }
+
+    /* Inputs & Selects */
+    body.dark-mode input,
+    body.dark-mode select {
+      background-color: #09170f !important;
+      border-color: #244f34 !important;
+      color: #f0fdf4 !important;
+    }
+    body.dark-mode input::placeholder {
+      color: #5f826d !important;
+    }
+
+    /* Table rows hover */
+    body.dark-mode .data-row:hover {
+      background-color: #163623 !important;
+      box-shadow: inset 4px 0 0 0 #4ade80, 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    body.dark-mode .data-row:hover td:first-child {
+      color: #4ade80 !important;
+    }
+
+    /* Keep Logo FUMIRA crisp on white background inside sidebar */
+    body.dark-mode aside .bg-white {
+      background-color: #ffffff !important;
+    }
+
+    /* Buttons inside light panels */
+    body.dark-mode button.bg-white {
+      background-color: #122b1c !important;
+      color: #e6f4ea !important;
+      border-color: #244f34 !important;
+    }
+    body.dark-mode button.bg-white:hover:not(:disabled) {
+      background-color: #1c402a !important;
+    }
+    body.dark-mode .bg-emerald-50 {
+      background-color: #122b1c !important;
+      border-color: #244f34 !important;
+      color: #86efac !important;
+    }
+    body.dark-mode .bg-emerald-100 {
+      background-color: #163824 !important;
+      border-color: #285438 !important;
+      color: #4ade80 !important;
+    }
+    body.dark-mode .bg-rose-50\/40 { background-color: rgba(136, 19, 55, 0.22) !important; }
+    body.dark-mode .bg-amber-50\/50 { background-color: rgba(120, 53, 15, 0.25) !important; }
+    body.dark-mode .bg-rose-100 { background-color: rgba(159, 18, 57, 0.35) !important; color: #fda4af !important; border-color: rgba(244, 63, 94, 0.4) !important; }
+    body.dark-mode .bg-amber-100 { background-color: rgba(146, 64, 14, 0.35) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.4) !important; }
+    body.dark-mode .bg-\[\#dcfce7\] { background-color: rgba(22, 101, 52, 0.4) !important; color: #86efac !important; border-color: rgba(74, 222, 128, 0.35) !important; }
+    body.dark-mode .bg-sky-100 { background-color: rgba(7, 89, 133, 0.35) !important; color: #7dd3fc !important; border-color: rgba(56, 189, 248, 0.35) !important; }
+    body.dark-mode .bg-amber-50 { background-color: rgba(120, 53, 15, 0.35) !important; color: #fde68a !important; border-color: rgba(245, 158, 11, 0.35) !important; }
   </style>
 </head>
 <body class="bg-[#eef3ef] text-[#0f2417] antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -196,6 +306,16 @@
           <span>Import Excel Harian (.xlsx)</span>
           <input id="excelInput" type="file" accept=".xlsx,.xls" class="hidden" />
         </label>
+
+        <button id="themeToggleBtn" type="button" title="Ganti Mode Gelap / Terang" class="inline-flex items-center gap-1.5 bg-[#163020] hover:bg-[#1f442d] border border-[#285438] text-emerald-50 text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+          <svg id="themeIconMoon" class="w-4 h-4 text-[#4ade80] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg id="themeIconSun" class="w-4 h-4 text-amber-400 hidden flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <span id="themeToggleText">Dark</span>
+        </button>
 
         <button id="fullscreenBtn" type="button" title="Tampilan Layar Penuh (Fullscreen)" class="inline-flex items-center gap-1.5 bg-[#163020] hover:bg-[#1f442d] border border-[#285438] text-emerald-50 text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
           <svg id="fullscreenEnterIcon" class="w-4 h-4 text-[#4ade80] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -351,14 +471,14 @@
               <thead>
                 <tr class="bg-[#0f2417] text-emerald-50 font-bold">
                   <th class="px-3 py-2 text-left w-24 border-r border-[#244f34]">TEBAL (mm)</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.25</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.30</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.35</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.40</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.45</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.50</th>
-                  <th class="px-3 py-2 border-r border-[#244f34]">0.60</th>
-                  <th class="px-3 py-2">0.70</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.25x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.30x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.35x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.40x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.45x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.50x914</th>
+                  <th class="px-3 py-2 border-r border-[#244f34] whitespace-nowrap">0.60x914</th>
+                  <th class="px-3 py-2 whitespace-nowrap">0.70x914</th>
                 </tr>
               </thead>
               <tbody>
@@ -388,14 +508,14 @@
               <thead>
                 <tr class="bg-[#0f2417] text-emerald-50 font-bold">
                   <th class="px-2.5 py-2 text-left w-20 border-r border-[#244f34]">TEBAL</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.25</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.30</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.35</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.40</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.45</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.50</th>
-                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34]">0.60</th>
-                  <th colspan="2" class="px-2 py-2">0.70</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.25x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.30x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.35x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.40x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.45x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.50x914</th>
+                  <th colspan="2" class="px-2 py-2 border-r border-[#244f34] whitespace-nowrap">0.60x914</th>
+                  <th colspan="2" class="px-2 py-2 whitespace-nowrap">0.70x914</th>
                 </tr>
                 <tr class="bg-[#e6f2ea] text-[#1e422c] font-bold text-[10px] border-t border-[#c3d8c8]">
                   <th class="px-2.5 py-1.5 text-left border-r border-[#c3d8c8]">SPEC</th>
@@ -4238,6 +4358,48 @@
         if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     };
+
+    // ==========================================
+    // 13. DARK MODE TOGGLE (SIMPAN DI LOCALSTORAGE)
+    // ==========================================
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconMoon = document.getElementById("themeIconMoon");
+    const themeIconSun = document.getElementById("themeIconSun");
+    const themeToggleText = document.getElementById("themeToggleText");
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      if (themeIconMoon && themeIconSun && themeToggleText) {
+        themeIconMoon.classList.toggle("hidden", isDark);
+        themeIconSun.classList.toggle("hidden", !isDark);
+        themeToggleText.textContent = isDark ? "Light" : "Dark";
+      }
+      // Update Chart.js default colors & redraw active charts
+      if (typeof Chart !== "undefined") {
+        Chart.defaults.color = isDark ? "#a7f3d0" : "#33523f";
+        Chart.defaults.borderColor = isDark ? "#1e422c" : "#eef3ef";
+      }
+      try {
+        if (currentModule === "MONITORING SCHEDULE FORMING") {
+          updateCharts();
+        } else {
+          updateSoCharts();
+        }
+      } catch (e) {}
+    }
+
+    const savedTheme = localStorage.getItem("fumira_dashboard_theme");
+    if (savedTheme === "dark") {
+      applyTheme(true);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const willBeDark = !document.body.classList.contains("dark-mode");
+        localStorage.setItem("fumira_dashboard_theme", willBeDark ? "dark" : "light");
+        applyTheme(willBeDark);
+      });
+    }
   </script>
   </div>
 </body>
